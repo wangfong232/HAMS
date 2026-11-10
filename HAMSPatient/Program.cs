@@ -35,9 +35,10 @@ builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 builder.Services.AddScoped<ITimeSlotRepository, TimeSlotRepository>();
 builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 
 // External Services
-builder.Services.AddScoped<INotificationService, SmtpEmailService>();
+builder.Services.AddScoped<INotificationService, EmailService>();
 
 // Application Services
 builder.Services.AddScoped<ICapacityEngine, CapacityEngine>();
@@ -45,6 +46,7 @@ builder.Services.AddScoped<IBookingService, BookingService>();
 
 // Background Worker for Auto-releasing Expired Held Slots (every 30s)
 builder.Services.AddHostedService<ExpiredSlotCleanupWorker>();
+builder.Services.AddHostedService<ReminderWorker>();
 
 var app = builder.Build();
 

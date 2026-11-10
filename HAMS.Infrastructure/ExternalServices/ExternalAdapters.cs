@@ -6,11 +6,11 @@ using HAMS.Application.Interfaces;
 
 namespace HAMS.Infrastructure.ExternalServices
 {
-    public class SmtpNotificationService : INotificationService
+    public class EmailService : INotificationService
     {
         private readonly IConfiguration? _config;
 
-        public SmtpNotificationService(IConfiguration? config = null)
+        public EmailService(IConfiguration? config = null)
         {
             _config = config;
         }
@@ -106,13 +106,6 @@ namespace HAMS.Infrastructure.ExternalServices
 </html>";
 
             await SendEmailAsync(toEmail, subject, body);
-        }
-    }
-
-    public class SmtpEmailService : SmtpNotificationService
-    {
-        public SmtpEmailService(IConfiguration? config = null) : base(config)
-        {
         }
     }
 }
